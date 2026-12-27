@@ -1,5 +1,7 @@
 # Early warning for credit card default
 
+[![ci](https://github.com/ltdungrs/ddm501-credit-default-early-warning/actions/workflows/ci.yml/badge.svg)](https://github.com/ltdungrs/ddm501-credit-default-early-warning/actions/workflows/ci.yml)
+
 DDM501 final project. The service estimates how likely a card holder is to miss next month's payment, so that a credit officer knows
 whom to review first. It suggests a review; it never refuses a customer.
 
@@ -92,7 +94,6 @@ stop containers; run them on the host.
 - The 5:1 cost is an assumption borrowed from another dataset.
 - Honest customers with high-school education are reviewed more often than those with a graduate degree.
 - One machine, no encryption in transit, no user accounts. Alerts are shown but not sent to anybody.
-- The GitHub Actions workflow is written but has not run on GitHub.
 
 ## Data
 

@@ -28,7 +28,7 @@ Mở sẵn bốn tab: Swagger (`localhost:28000/docs`), MLflow (`localhost:25000
 | 9–11 | API | Demo 2 | Gửi giới tính thì bị từ chối. |
 | 11–15 | Giám sát | Demo 3 | Dữ liệu đổi thì cảnh báo kêu, dù chưa có nhãn. |
 | 15–17 | AI có trách nhiệm | Slide 12–13 | Có chênh lệch theo học vấn; thử giảm nhưng chưa thành công. |
-| 17–18 | Giới hạn | Slide cuối | Dữ liệu Đài Loan 2005, chi phí giả định, CI chưa chạy trên GitHub. |
+| 17–18 | Giới hạn | Slide cuối | Dữ liệu Đài Loan 2005, chi phí giả định, chưa thử trên macOS. |
 
 ### Demo 1: cổng duyệt chặn mô hình hỏng
 
@@ -64,4 +64,4 @@ Chạy lại lệnh thứ nhất để cảnh báo tắt. Nói rõ đây là d�
 - **Vì sao không dùng logistic cho đơn giản?** Hoàn toàn có thể. LightGBM xếp hạng tốt hơn, nhưng mức tiết kiệm chi phí so với logistic chưa chắc chắn.
 - **Bỏ giới tính là đã công bằng?** Không. Vì vậy nhóm vẫn đo theo giới tính, tuổi, học vấn, hôn nhân.
 - **Cảnh báo trôi kêu thì huấn luyện lại ngay?** Không. Trong mô phỏng, chất lượng gần như không đổi. Kiểm tra nguồn dữ liệu trước.
-- **CI đã chạy chưa?** Chưa chạy trên GitHub; các lệnh chính bên trong đã chạy trên máy.
+- **CI đã chạy chưa?** Rồi. Lần chạy đầu trên GitHub ngày 27/12/2026 đạt cả ba bước; mở tab Actions của kho để xem.
