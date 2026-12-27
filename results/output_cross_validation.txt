@@ -1,0 +1,70 @@
+ Container ddm501-final-mlflow-1 Running 
+ Container ddm501-final-mlflow-1 Waiting 
+ Container ddm501-final-mlflow-1 Healthy 
+ Container ddm501-final-pipeline-run-8e813948331b Creating 
+ Container ddm501-final-pipeline-run-8e813948331b Created 
+fold_job: 600 jobs in 181.0 s
+fold_job: 75 jobs in 23.0 s
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+The git executable must be specified in one of the following ways:
+    - be included in your $PATH
+    - be set via $GIT_PYTHON_GIT_EXECUTABLE
+    - explicitly set via git.refresh(<full-path-to-git-executable>)
+
+All git commands will error until this is rectified.
+
+This initial message can be silenced or aggravated in the future by setting the
+$GIT_PYTHON_REFRESH environment variable. Use one of the following values:
+    - quiet|q|silence|s|silent|none|n|0: for no message or exception
+    - error|e|exception|raise|r|2: for a raised exception
+
+Example:
+    export GIT_PYTHON_REFRESH=quiet
+
+wrote selection.json
+model
+variant_with_protected    0.5644
+lgbm_l15_t100_m50         0.5640
+lgbm_l31_t100_m50         0.5625
+lgbm_l7_t200_m50          0.5624
+lgbm_l15_t200_m50         0.5621
+lgbm_l7_t100_m50          0.5613
+variant_monotone          0.5612
+lgbm_l7_t400_m50          0.5610
+lgbm_l15_t100_m200        0.5607
+variant_raw_only          0.5603
+lgbm_l7_t200_m200         0.5600
+lgbm_l15_t200_m200        0.5594
+lgbm_l7_t400_m200         0.5590
+lgbm_l31_t100_m200        0.5589
+lgbm_l15_t400_m50         0.5587
+lgbm_l31_t200_m50         0.5586
+lgbm_l7_t100_m200         0.5585
+lgbm_l15_t400_m200        0.5551
+lgbm_l31_t200_m200        0.5548
+lgbm_l31_t400_m50         0.5510
+lgbm_l31_t400_m200        0.5455
+logistic_C0.1             0.5303
+logistic_C1               0.5302
+logistic_C10              0.5302
+logistic_C0.01            0.5299
+rule_late                 0.4322
+prior                     0.2213
+
+real	6m5.057s
+user	0m0.076s
+sys	0m0.138s

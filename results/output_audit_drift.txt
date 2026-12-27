@@ -1,0 +1,39 @@
+one_draw: 2000 jobs in 17.7 s
+one_draw: 2000 jobs in 16.1 s
+one_draw: 2000 jobs in 15.4 s
+one_draw: 2000 jobs in 13.1 s
+one_draw: 2000 jobs in 5.7 s
+one_draw: 2000 jobs in 9.5 s
+one_draw: 2000 jobs in 9.6 s
+one_draw: 2000 jobs in 7.7 s
+one_draw: 2000 jobs in 9.5 s
+one_draw: 2000 jobs in 8.7 s
+one_draw: 2000 jobs in 8.7 s
+wrote shap_families.json
+   window  false_alarm_above_0.1  ...  median_of_largest_psi  highest_psi_seen
+0     200                  0.098  ...               0.070759          0.152990
+1     500                  0.000  ...               0.027765          0.062327
+2    1000                  0.000  ...               0.013577          0.034487
+3    2000                  0.000  ...               0.006703          0.016167
+
+[4 rows x 5 columns]
+                       0            1                    2                   3
+scenario        no shift  bills x 1.5  30% one month later  credit limit x 0.5
+limit              0.001        0.001                0.001               1.096
+late_1             0.001        0.001                  0.3               0.001
+status_1           0.001        0.001                0.029               0.001
+usage_1            0.001        0.468                0.001               0.713
+bill_1             0.002        0.069                0.002               0.002
+paid_1             0.001        0.001                0.001               0.001
+paid_share         0.002        0.377                0.002               0.002
+score              0.002        0.055                0.023               0.124
+roc_auc            0.778        0.774                0.776               0.773
+brier              0.135        0.136                0.137               0.137
+mean_predicted     0.221        0.232                0.238               0.235
+observed_rate      0.221        0.221                0.221               0.221
+review_rate        0.457        0.541                0.506               0.549
+cost_per_1000    570.999      574.337              571.667             584.515
+
+real	2m24.711s
+user	0m0.090s
+sys	0m0.091s

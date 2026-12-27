@@ -1,0 +1,11 @@
+{
+  "mean_abs_shap_by_family": {
+    "late payments": 0.685054,
+    "payments made": 0.263061,
+    "bill amounts": 0.172328,
+    "share of limit used": 0.153059,
+    "credit limit": 0.080495,
+    "card use when not late": 0.022726
+  },
+  "largest_difference_to_lightgbm": 0.0
+}

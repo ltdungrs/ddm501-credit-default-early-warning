@@ -1,0 +1,68 @@
+$ python -m pipeline.run --config pipeline/config_small.json
+[1/5] ingest: 30000 rows
+[2/5] data accepted; worth knowing: {'rows repeated except for the ID': 35, 'undocumented EDUCATION codes': 345, 'undocumented MARRIAGE codes': 54, 'undocumented repayment status (-2 or 0), latest month': 17496, 'negative bill, latest month': 590}
+[3/5] trained on 23972 rows, threshold 0.18, metrics {'pr_auc': 0.5592, 'roc_auc': 0.7867, 'brier': 0.1334, 'log_loss': 0.4253, 'ece': 0.0098, 'f1_at_050': 0.474, 'f1_best': 0.551, 'cost_best': 543.3839}
+      ok   ROC-AUC: 0.7867
+      ok   PR-AUC gain over logistic: 0.031
+      ok   Brier score: 0.1334
+      ok   Calibration error: 0.0098
+      ok   Recall gap between sexes: 0.0303
+      ok   Risk falls when delay grows: 0.006
+      ok   Same input, same output: 0.0
+      ok   p95 of one prediction, ms: 0.2308
+[4/5] gate: passed
+[5/5] registered as version 1, run 735962b6b04a4e0bb21ceabb3c4f9615
+      released to /srv/models/v1
+exit code: 0
+
+$ python -m pipeline.run
+[1/5] ingest: 30000 rows
+[2/5] data accepted; worth knowing: {'rows repeated except for the ID': 35, 'undocumented EDUCATION codes': 345, 'undocumented MARRIAGE codes': 54, 'undocumented repayment status (-2 or 0), latest month': 17496, 'negative bill, latest month': 590}
+[3/5] trained on 23972 rows, threshold 0.16, metrics {'pr_auc': 0.5625, 'roc_auc': 0.7878, 'brier': 0.1331, 'log_loss': 0.4242, 'ece': 0.0052, 'f1_at_050': 0.4743, 'f1_best': 0.5528, 'cost_best': 540.7142}
+      ok   ROC-AUC: 0.7878
+      ok   PR-AUC gain over logistic: 0.0342
+      ok   Brier score: 0.1331
+      ok   Calibration error: 0.0052
+      ok   Recall gap between sexes: 0.0307
+      ok   Risk falls when delay grows: 0.0115
+      ok   Same input, same output: 0.0
+      ok   p95 of one prediction, ms: 0.2232
+[4/5] gate: passed
+[5/5] registered as version 2, run 6553b8ef8c49435582ad5bd194d0efce
+      released to /srv/models/v2
+exit code: 0
+
+$ python -m pipeline.run --shuffle-labels
+[1/5] ingest: 30000 rows
+[2/5] data accepted; worth knowing: {'rows repeated except for the ID': 35, 'undocumented EDUCATION codes': 345, 'undocumented MARRIAGE codes': 54, 'undocumented repayment status (-2 or 0), latest month': 17496, 'negative bill, latest month': 590}
+[3/5] trained on 23972 rows, threshold 0.16, metrics {'pr_auc': 0.2246, 'roc_auc': 0.5073, 'brier': 0.1729, 'log_loss': 0.5302, 'ece': 0.0179, 'f1_at_050': 0.0, 'f1_best': 0.3624, 'cost_best': 778.7419}
+      FAIL ROC-AUC: 0.5073
+      FAIL PR-AUC gain over logistic: -0.0151
+      FAIL Brier score: 0.1729
+      ok   Calibration error: 0.0179
+      ok   Recall gap between sexes: 0.0028
+      FAIL Risk falls when delay grows: 0.2015
+      ok   Same input, same output: 0.0
+      ok   p95 of one prediction, ms: 0.2356
+[4/5] gate: FAILED
+[5/5] registered as version 3, run 333d2895d2d84476a86a951830083e28
+exit code: 1
+
+$ python -m pipeline.promote --version 3
+version 3 did not pass the release gate; not promoted
+$ python -m pipeline.promote --version 1
+released /srv/models/v1 - restart the api service to load it
+exit code: 0
+
+$ cat models/CURRENT
+v1
+exit code: 0
+
+$ python -m pipeline.promote --version 2
+released /srv/models/v2 - restart the api service to load it
+exit code: 0
+
+$ cat models/CURRENT
+v2
+exit code: 0
+

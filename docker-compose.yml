@@ -1,0 +1,74 @@
+# API + MLflow + Prometheus + Grafana. Copy .env.example to .env first.
+# Ports are bound to 127.0.0.1: nothing is reachable from other machines.
+name: ddm501-final
+
+services:
+  api:
+    build: {context: ., target: api}
+    image: ddm501-final-api
+    ports: ["127.0.0.1:${API_PORT:-28000}:8000"]
+    environment:
+      API_KEY: ${API_KEY:?copy .env.example to .env and set API_KEY}
+      MODEL_DIR: /models
+    volumes: ["./models:/models:ro"]
+    restart: unless-stopped
+
+  mlflow:
+    build: {context: ., target: pipeline}
+    image: ddm501-final-pipeline
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --allowed-hosts "mlflow:*,localhost:*,127.0.0.1:*"
+    ports: ["127.0.0.1:${MLFLOW_PORT:-25000}:5000"]
+    volumes: ["mlflow-data:/mlflow"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:5000/health', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      start_period: 300s   # the first start creates the database, about 2.5 minutes on the test laptop
+      retries: 5
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    ports: ["127.0.0.1:${PROMETHEUS_PORT:-29090}:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:12.4.2
+    ports: ["127.0.0.1:${GRAFANA_PORT:-23000}:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?copy .env.example to .env and set GRAFANA_ADMIN_PASSWORD}
+      GF_AUTH_ANONYMOUS_ENABLED: ${GRAFANA_ANONYMOUS_VIEW:-false}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    depends_on: [prometheus]
+    restart: unless-stopped
+
+  # One-off jobs: docker compose run --rm pipeline <command>
+  pipeline:
+    image: ddm501-final-pipeline
+    profiles: [tools]
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      API_URL: http://api:8000
+      API_KEY: ${API_KEY:-}
+      MLFLOW_ENABLE_ARTIFACTS_PROGRESS_BAR: "false"
+    volumes: [".:/srv"]
+    depends_on:
+      mlflow: {condition: service_healthy}
+
+volumes:
+  mlflow-data:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,1 @@
+{"num_leaves": 15, "trees": 100, "min_data_in_leaf": 50, "monotone": false, "seed": 42, "logistic_C": 0.1, "threshold": 0.16}

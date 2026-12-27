@@ -1,0 +1,19 @@
+Laptop Lenovo Legion Y545 (81Q6), Intel i7-9750H 6 cores / 12 threads, 32 GB RAM, Windows 11, power plan Balanced
+Docker Engine 29.9.2, Docker VM: 12 CPUs, 16721256448 bytes
+ddm501-final-pipeline:latest 1.39GB
+ddm501-final-api:latest 504MB
+prom/prometheus:v3.17.0 401MB
+grafana/grafana-oss:12.4.2 1.01GB
+CPU load before latency test: 9%
+CPU load before latency test: 49%
+CPU load before latency test: 23%
+before latency test: ddm501-final-mlflow-1 788.77% 1.225GiB / 15.57GiB
+before latency test: ddm501-final-api-1 66.89% 59.79MiB / 15.57GiB
+before latency test: ddm501-final-grafana-1 0.53% 96.2MiB / 15.57GiB
+before latency test: ddm501-final-prometheus-1 0.46% 35.55MiB / 15.57GiB
+before latency test: aap-colab 0.00% 14.5MiB / 15.57GiB
+before second latency test: ddm501-final-api-1 0.21%
+before second latency test: ddm501-final-mlflow-1 1.27%
+before second latency test: ddm501-final-grafana-1 9.88%
+before second latency test: ddm501-final-prometheus-1 0.82%
+before second latency test: aap-colab 0.00%

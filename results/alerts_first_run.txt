@@ -1,0 +1,30 @@
+normal traffic | 86 | 75 s of test customers sent; active alerts: none
+API stopped | 3 | api container stopped
+API stopped | 10 | ApiDown: inactive -> pending
+API stopped | 40 | ApiDown: pending -> firing
+API stopped | 54 | api container started
+API stopped | 65 | ApiDown: firing -> resolved
+model missing | 4 | api restarted with a pointer to a release that does not exist
+model missing | 10 | ApiDown: inactive -> pending
+model missing | 15 | ApiDown: pending -> resolved
+model missing | 15 | ModelNotLoaded: inactive -> pending
+model missing | 15 | ReviewRateShift: inactive -> pending
+model missing | 25 | HighErrorRate: inactive -> pending
+model missing | 46 | ModelNotLoaded: pending -> firing
+model missing | 46 | ReviewRateShift: pending -> firing
+model missing | 56 | HighErrorRate: pending -> firing
+model missing | 60 | pointer restored, api restarted
+model missing | 66 | ApiDown: inactive -> pending
+model missing | 66 | ModelNotLoaded: firing -> resolved
+model missing | 66 | ReviewRateShift: firing -> resolved
+model missing | 71 | ApiDown: pending -> resolved
+model missing | 116 | HighErrorRate: firing -> resolved
+bills x 1.5 (simulated) | 19 | DataDrift[paid_share]: inactive -> pending
+bills x 1.5 (simulated) | 19 | DataDrift[usage_1]: inactive -> pending
+bills x 1.5 (simulated) | 50 | DataDrift[paid_share]: pending -> firing
+bills x 1.5 (simulated) | 50 | DataDrift[usage_1]: pending -> firing
+bills x 1.5 (simulated) | 85 | DataDrift[bill_1]: inactive -> pending
+bills x 1.5 (simulated) | 100 | back to normal traffic
+bills x 1.5 (simulated) | 100 | DataDrift[bill_1]: pending -> resolved
+bills x 1.5 (simulated) | 120 | DataDrift[paid_share]: firing -> resolved
+bills x 1.5 (simulated) | 120 | DataDrift[usage_1]: firing -> resolved

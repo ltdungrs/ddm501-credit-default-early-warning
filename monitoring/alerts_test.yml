@@ -1,0 +1,100 @@
+# promtool test rules alerts_test.yml   (needs no running service)
+rule_files: [alerts.yml]
+evaluation_interval: 5s
+tests:
+  - name: healthy service stays quiet
+    interval: 5s
+    input_series:
+      - {series: 'up{job="api"}', values: '1x120'}
+      - {series: 'model_loaded', values: '1x120'}
+      - {series: 'feature_drift_psi{feature="late_1"}', values: '0.05x120'}
+      - {series: 'http_requests_total{path="/predict",status="200"}', values: '0+50x120'}
+    alert_rule_test:
+      - {eval_time: 5m, alertname: ApiDown, exp_alerts: []}
+      - {eval_time: 5m, alertname: ModelNotLoaded, exp_alerts: []}
+      - {eval_time: 5m, alertname: DataDrift, exp_alerts: []}
+      - {eval_time: 5m, alertname: HighErrorRate, exp_alerts: []}
+
+  - name: down for one minute, then back
+    interval: 5s
+    input_series:
+      - {series: 'up{job="api"}', values: '1x11 0x11 1x24'}
+    alert_rule_test:
+      - {eval_time: 1m15s, alertname: ApiDown, exp_alerts: []}
+      - eval_time: 1m45s
+        alertname: ApiDown
+        exp_alerts:
+          - exp_labels: {severity: critical, job: api}
+            exp_annotations:
+              summary: "Prometheus cannot reach the API"
+              action: "docker compose ps; docker compose logs --tail 50 api"
+      - {eval_time: 2m30s, alertname: ApiDown, exp_alerts: []}
+
+  - name: one request in ten fails
+    interval: 5s
+    input_series:
+      - {series: 'http_requests_total{path="/predict",status="200"}', values: '0+9x60'}
+      - {series: 'http_requests_total{path="/predict",status="500"}', values: '0+1x60'}
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: HighErrorRate
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations:
+              summary: "More than 5% of scoring requests end in a server error"
+              action: "docker compose logs --tail 50 api"
+
+  - name: one feature drifts
+    interval: 5s
+    input_series:
+      - {series: 'feature_drift_psi{feature="bill_1"}', values: '0.31x60'}
+      - {series: 'feature_drift_psi{feature="limit"}', values: '0.02x60'}
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: DataDrift
+        exp_alerts:
+          - exp_labels: {severity: warning, feature: bill_1}
+            exp_annotations:
+              summary: "bill_1 has moved away from the development data (PSI 0.31)"
+              action: "Check the data source first; drift alone does not prove the model is wrong"
+
+  - name: review rate rises from 46% to 70%
+    interval: 5s
+    input_series:
+      - {series: 'model_loaded', values: '1x120'}
+      - {series: 'expected_review_rate', values: '0.46x120'}
+      - {series: 'predictions_total{decision="review"}', values: '0+70x120'}
+      - {series: 'predictions_total{decision="no_review"}', values: '0+30x120'}
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: ReviewRateShift
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "Share of customers sent to review differs by more than 10 points from development data"
+              action: "Officers may be overloaded or under-used; look at the drift panel"
+
+  - name: without a model the expected rate is 0, which is not a shift
+    interval: 5s
+    input_series:
+      - {series: 'model_loaded', values: '0x120'}
+      - {series: 'expected_review_rate', values: '0x120'}
+      - {series: 'predictions_total{decision="review"}', values: '0+46x120'}
+      - {series: 'predictions_total{decision="no_review"}', values: '0+54x120'}
+    alert_rule_test:
+      - {eval_time: 5m, alertname: ReviewRateShift, exp_alerts: []}
+
+  - name: slow answers
+    interval: 5s
+    input_series:
+      - {series: 'http_request_duration_seconds_bucket{path="/predict",le="0.05"}', values: '0+80x60'}
+      - {series: 'http_request_duration_seconds_bucket{path="/predict",le="0.1"}', values: '0+100x60'}
+      - {series: 'http_request_duration_seconds_bucket{path="/predict",le="+Inf"}', values: '0+100x60'}
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: HighLatencyP95
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "95th percentile of /predict is above the 50 ms target"
+              action: "Check load and CPU; the service runs one process"

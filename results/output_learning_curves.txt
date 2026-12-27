@@ -1,0 +1,29 @@
+ Container ddm501-final-mlflow-1 Running 
+ Container ddm501-final-mlflow-1 Waiting 
+ Container ddm501-final-mlflow-1 Healthy 
+ Container ddm501-final-pipeline-run-979e01fe8ca4 Creating 
+ Container ddm501-final-pipeline-run-979e01fe8ca4 Created 
+trees_job: 10 jobs in 26.0 s
+size_job: 60 jobs in 5.1 s
+selected used 100 {'train_log_loss': 0.4019, 'validation_log_loss': 0.4242, 'validation_pr_auc': 0.565} | lowest at 96 0.4242 | at 800 {'train_log_loss': 0.3048, 'validation_log_loss': 0.4366, 'validation_pr_auc': 0.5479}
+largest used 400 {'train_log_loss': 0.2927, 'validation_log_loss': 0.4362, 'validation_pr_auc': 0.5495} | lowest at 72 0.4247 | at 800 {'train_log_loss': 0.22, 'validation_log_loss': 0.452, 'validation_pr_auc': 0.5366}
+                  mean     std
+model    rows                 
+logistic 1917   0.5208  0.0170
+         3835   0.5288  0.0143
+         7670   0.5388  0.0074
+         7671   0.5217  0.0146
+         11506  0.5302  0.0148
+         15341  0.5413  0.0091
+         15342  0.5229  0.0144
+         19177  0.5407  0.0103
+         19178  0.5227  0.0142
+selected 1917   0.5231  0.0156
+         3835   0.5360  0.0156
+         7670   0.5575  0.0099
+         7671   0.5485  0.0154
+         11506  0.5591  0.0132
+         15341  0.5730  0.0069
+         15342  0.5582  0.0186
+         19177  0.5719  0.0095
+         19178  0.5588  0.0159

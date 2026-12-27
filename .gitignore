@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+
+# Data: rebuild with `python -m pipeline.ingest`
+data/
+
+# Models: rebuild with `python -m pipeline.run`
+models/*
+!models/.gitkeep
+
+# MLflow stores
+mlruns/
+mlflow.db
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# The template holds placeholders only; the root .gitignore of a parent repository may hide it
+!.env.example

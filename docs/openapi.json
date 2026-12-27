@@ -1,0 +1,586 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Credit Default Early Warning API",
+  "description": "Estimates the probability that a card holder defaults next month, so that a credit officer can review the riskiest customers first. The answer is advice; a person decides. Press **Authorize** to enter the API key.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/predict": {
+   "post": {
+    "tags": [
+     "Prediction"
+    ],
+    "summary": "Predict",
+    "description": "Score one card holder.",
+    "operationId": "predict_predict_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Customer"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Prediction"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or wrong API key"
+     },
+     "500": {
+      "description": "Unexpected error"
+     },
+     "503": {
+      "description": "Model not loaded"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
+   }
+  },
+  "/predict/batch": {
+   "post": {
+    "tags": [
+     "Prediction"
+    ],
+    "summary": "Predict Batch",
+    "description": "Score up to 1,000 card holders. One invalid record refuses the whole batch with 422.",
+    "operationId": "predict_batch_predict_batch_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Batch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BatchPrediction"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or wrong API key"
+     },
+     "500": {
+      "description": "Unexpected error"
+     },
+     "503": {
+      "description": "Model not loaded"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
+   }
+  },
+  "/explain": {
+   "post": {
+    "tags": [
+     "Prediction"
+    ],
+    "summary": "Explain",
+    "description": "Score one card holder and show what moved the score.\n\nContributions are SHAP values: they describe the model, not the causes of default. An explanation is not counted in\nthe drift window.",
+    "operationId": "explain_explain_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Customer"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Explanation"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or wrong API key"
+     },
+     "500": {
+      "description": "Unexpected error"
+     },
+     "503": {
+      "description": "Model not loaded"
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "APIKeyHeader": []
+     }
+    ]
+   }
+  },
+  "/model/info": {
+   "get": {
+    "tags": [
+     "Service"
+    ],
+    "summary": "Model Info",
+    "description": "Version, training details, quality on development data, and the result of the release gate.",
+    "operationId": "model_info_model_info_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Model Info Model Info Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "Service"
+    ],
+    "summary": "Health",
+    "description": "The process answers. Says nothing about the model.",
+    "operationId": "health_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "type": "object",
+         "title": "Response Health Health Get"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/ready": {
+   "get": {
+    "tags": [
+     "Service"
+    ],
+    "summary": "Ready",
+    "description": "200 when predictions are possible, 503 when no model is loaded. Docker watches this one.",
+    "operationId": "ready_ready_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Service Unavailable",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Health"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Batch": {
+    "properties": {
+     "customers": {
+      "items": {
+       "$ref": "#/components/schemas/Customer"
+      },
+      "type": "array",
+      "maxItems": 1000,
+      "minItems": 1,
+      "title": "Customers"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "customers"
+    ],
+    "title": "Batch",
+    "description": "Up to 1,000 card holders."
+   },
+   "BatchPrediction": {
+    "properties": {
+     "predictions": {
+      "items": {
+       "$ref": "#/components/schemas/Prediction"
+      },
+      "type": "array",
+      "title": "Predictions"
+     }
+    },
+    "type": "object",
+    "required": [
+     "predictions"
+    ],
+    "title": "BatchPrediction",
+    "description": "Answers in the order of the request."
+   },
+   "Customer": {
+    "properties": {
+     "limit_bal": {
+      "type": "number",
+      "maximum": 100000000.0,
+      "exclusiveMinimum": 0.0,
+      "title": "Limit Bal",
+      "description": "Credit limit"
+     },
+     "repay_status": {
+      "items": {
+       "type": "integer",
+       "maximum": 9.0,
+       "minimum": -2.0
+      },
+      "type": "array",
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Repay Status",
+      "description": "1 to 9 = months late; 0, -1, -2 = not late (-1 is paid duly, the source does not document 0 and -2)"
+     },
+     "bill_amt": {
+      "items": {
+       "type": "number",
+       "maximum": 10000000.0,
+       "minimum": -10000000.0
+      },
+      "type": "array",
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Bill Amt",
+      "description": "Bill of each month; negative means credit"
+     },
+     "pay_amt": {
+      "items": {
+       "type": "number",
+       "maximum": 10000000.0,
+       "minimum": 0.0
+      },
+      "type": "array",
+      "maxItems": 6,
+      "minItems": 6,
+      "title": "Pay Amt",
+      "description": "Amount paid in each month"
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "limit_bal",
+     "repay_status",
+     "bill_amt",
+     "pay_amt"
+    ],
+    "title": "Customer",
+    "description": "One card holder, amounts in NT dollars. Lists have six months, latest month first.\n\nUnknown fields are refused. Sending sex, age, education or marital status therefore gives 422: the model does not\nuse them and the service should not receive them.",
+    "examples": [
+     {
+      "bill_amt": [
+       48000,
+       47200,
+       45100,
+       43900,
+       42000,
+       40500
+      ],
+      "limit_bal": 50000,
+      "pay_amt": [
+       0,
+       1500,
+       1800,
+       1700,
+       1600,
+       1500
+      ],
+      "repay_status": [
+       2,
+       2,
+       0,
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "Explanation": {
+    "properties": {
+     "probability": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Probability",
+      "description": "Estimated probability of default next month"
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "review",
+       "no_review"
+      ],
+      "title": "Decision",
+      "description": "review = send to a credit officer, not a refusal"
+     },
+     "threshold": {
+      "type": "number",
+      "title": "Threshold",
+      "description": "Probability from which a review is advised"
+     },
+     "model_version": {
+      "type": "string",
+      "title": "Model Version"
+     },
+     "base_value": {
+      "type": "number",
+      "title": "Base Value",
+      "description": "Log-odds before looking at this customer"
+     },
+     "reasons": {
+      "items": {
+       "$ref": "#/components/schemas/Reason"
+      },
+      "type": "array",
+      "title": "Reasons",
+      "description": "Largest effect first. base_value + all contributions = log-odds of probability"
+     }
+    },
+    "type": "object",
+    "required": [
+     "probability",
+     "decision",
+     "threshold",
+     "model_version",
+     "base_value",
+     "reasons"
+    ],
+    "title": "Explanation",
+    "description": "Prediction with the contribution of every group of inputs."
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "Health": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "enum": [
+       "ready",
+       "no_model"
+      ],
+      "title": "Status"
+     },
+     "model_version": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Model Version"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "model_version"
+    ],
+    "title": "Health",
+    "description": "State of the service."
+   },
+   "Prediction": {
+    "properties": {
+     "probability": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Probability",
+      "description": "Estimated probability of default next month"
+     },
+     "decision": {
+      "type": "string",
+      "enum": [
+       "review",
+       "no_review"
+      ],
+      "title": "Decision",
+      "description": "review = send to a credit officer, not a refusal"
+     },
+     "threshold": {
+      "type": "number",
+      "title": "Threshold",
+      "description": "Probability from which a review is advised"
+     },
+     "model_version": {
+      "type": "string",
+      "title": "Model Version"
+     }
+    },
+    "type": "object",
+    "required": [
+     "probability",
+     "decision",
+     "threshold",
+     "model_version"
+    ],
+    "title": "Prediction",
+    "description": "Answer for one card holder."
+   },
+   "Reason": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "contribution": {
+      "type": "number",
+      "title": "Contribution",
+      "description": "Log-odds; positive raises the risk"
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "contribution"
+    ],
+    "title": "Reason",
+    "description": "Contribution of one group of inputs."
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  },
+  "securitySchemes": {
+   "APIKeyHeader": {
+    "type": "apiKey",
+    "in": "header",
+    "name": "X-API-Key"
+   }
+  }
+ }
+}

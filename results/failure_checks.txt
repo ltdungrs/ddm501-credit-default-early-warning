@@ -1,0 +1,53 @@
+
+## Normal request
+{"probability":0.6628,"decision":"review","threshold":0.16,"model_version":"2"} [HTTP 200]
+
+## Explanation
+{"probability":0.6628,"decision":"review","threshold":0.16,"model_version":"2","base_value":-1.5424,"reasons":[{"name":"late payments","contribution":1.9029},{"name":"payments made","contribution":0.2428},{"name":"share of limit used","contribution":0.1103},{"name":"bill amounts","contribution":-0.0894},{"name":"credit limit","contribution":0.0473},{"name":"card use when not late","contribution":0.0045}]} [HTTP 200]
+
+## No API key
+{"detail":"Missing or wrong X-API-Key"} [HTTP 401]
+
+## Wrong API key
+{"detail":"Missing or wrong X-API-Key"} [HTTP 401]
+
+## Protected attribute sent
+{"detail":[{"loc":["body","sex"],"msg":"Extra inputs are not permitted","type":"extra_forbidden"}]} [HTTP 422]
+
+## Five months instead of six
+{"detail":[{"loc":["body","repay_status"],"msg":"List should have at least 6 items after validation, not 5","type":"too_short"}]} [HTTP 422]
+
+## Not JSON
+{"detail":[{"loc":["body",0],"msg":"JSON decode error","type":"json_invalid"}]} [HTTP 422]
+
+## Wrong method
+{"detail":"Method Not Allowed"} [HTTP 405]
+
+## Model folder empty
+{"status":"no_model","model_version":null} [HTTP 503]
+{"detail":"Model not loaded"} [HTTP 503]
+ERROR No usable model in /models: FileNotFoundError: [Errno 2] No such file or directory: '/models/CURRENT'
+
+## One byte added to the model
+{"status":"no_model","model_version":null} [HTTP 503]
+{"detail":"Model not loaded"} [HTTP 503]
+ERROR No usable model in /models: ValueError: model file does not match the hash in the release card
+
+## Card is not JSON
+{"status":"no_model","model_version":null} [HTTP 503]
+{"detail":"Model not loaded"} [HTTP 503]
+ERROR No usable model in /models: JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+## Docker status of the container without a usable model, after 45 s
+unhealthy, restarts: 0, user: app
+
+## MLflow stopped: the API keeps answering
+{"probability":0.6628,"decision":"review","threshold":0.16,"model_version":"2"} [HTTP 200]
+after an API restart, still without MLflow:
+{"probability":0.6628,"decision":"review","threshold":0.16,"model_version":"2"} [HTTP 200]
+
+## Go back to version 1, then to version 2
+released /srv/models/v1 - restart the api service to load it
+{"probability":0.6517,"decision":"review","threshold":0.18,"model_version":"1"} [HTTP 200]
+released /srv/models/v2 - restart the api service to load it
+{"probability":0.6628,"decision":"review","threshold":0.16,"model_version":"2"} [HTTP 200]

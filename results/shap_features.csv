@@ -1,0 +1,33 @@
+feature,family,mean_abs_shap
+late_1,late payments,0.33238
+late_max,late payments,0.27959
+late_months,late payments,0.12054
+bill_1,bill amounts,0.11532
+usage_1,share of limit used,0.09501
+paid_2,payments made,0.08376
+limit,credit limit,0.08049
+paid_1,payments made,0.07239
+usage_mean,share of limit used,0.07219
+paid_3,payments made,0.06581
+paid_4,payments made,0.06398
+bill_trend,bill amounts,0.05311
+paid_6,payments made,0.04267
+paid_share,payments made,0.03842
+bill_5,bill amounts,0.02853
+paid_total,payments made,0.02689
+paid_5,payments made,0.02037
+bill_2,bill amounts,0.01795
+bill_3,bill amounts,0.01419
+bill_4,bill amounts,0.01367
+late_3,late payments,0.00977
+late_2,late payments,0.00959
+status_1,card use when not late,0.00939
+status_6,card use when not late,0.00933
+bill_6,bill amounts,0.00907
+status_2,card use when not late,0.00416
+late_6,late payments,0.00385
+late_5,late payments,0.00351
+status_3,card use when not late,0.00299
+status_4,card use when not late,0.00236
+status_5,card use when not late,0.00231
+late_4,late payments,0.0015

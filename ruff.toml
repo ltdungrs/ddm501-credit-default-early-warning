@@ -1,0 +1,12 @@
+line-length = 140
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E731"]
+
+[lint.isort]
+known-first-party = ["app", "credit", "pipeline", "tests", "common"]
+
+[lint.per-file-ignores]
+"results/scripts/*" = ["E501"]

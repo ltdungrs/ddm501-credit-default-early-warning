@@ -1,0 +1,40 @@
+Quick start of the README, run on a copy that holds only the files Git would track, with empty volumes (2026-12-26)
+ Network ddm501-final_default Removed 
+ Container ddm501-final-grafana-1 Started 
+ Container ddm501-final-mlflow-1 Waiting 
+ Container ddm501-final-mlflow-1 Healthy 
+ Container ddm501-final-pipeline-run-a7eb95f0b97c Creating 
+ Container ddm501-final-pipeline-run-a7eb95f0b97c Created 
+[1/5] ingest: 30000 rows
+[2/5] data accepted; worth knowing: {'rows repeated except for the ID': 35, 'undocumented EDUCATION codes': 345, 'undocumented MARRIAGE codes': 54, 'undocumented repayment status (-2 or 0), latest month': 17496, 'negative bill, latest month': 590}
+[3/5] trained on 23972 rows, threshold 0.16, metrics {'pr_auc': 0.5625, 'roc_auc': 0.7878, 'brier': 0.1331, 'log_loss': 0.4242, 'ece': 0.0052, 'f1_at_050': 0.4743, 'f1_best': 0.5528, 'cost_best': 540.7142}
+      ok   ROC-AUC: 0.7878
+      ok   PR-AUC gain over logistic: 0.0342
+      ok   Brier score: 0.1331
+      ok   Calibration error: 0.0052
+      ok   Recall gap between sexes: 0.0307
+      ok   Risk falls when delay grows: 0.0115
+      ok   Same input, same output: 0.0
+      ok   p95 of one prediction, ms: 0.5149
+[4/5] gate: passed
+2026/12/25 17:35:35 INFO mlflow.tracking.fluent: Experiment with name 'credit-default' does not exist. Creating a new experiment.
+🏃 View run candidate at: http://mlflow:5000/#/experiments/1/runs/e878860a4c7042c9a7cfc73eba6fc947
+🧪 View experiment at: http://mlflow:5000/#/experiments/1
+2026/12/25 17:35:39 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: credit-default, version 1
+[5/5] registered as version 1, run e878860a4c7042c9a7cfc73eba6fc947
+      released to /srv/models/v1
+pipeline exit 0
+ Container ddm501-final-api-1 Started 
+{'probability': 0.6628, 'decision': 'review', 'threshold': 0.16, 'model_version': '1'}
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+106 passed, 4 warnings in 131.61s (0:02:11)
+ddm501-final-api-1 Up 2 minutes (healthy)
+ddm501-final-grafana-1 Up 6 minutes
+ddm501-final-mlflow-1 Up 6 minutes (healthy)
+ddm501-final-prometheus-1 Up 6 minutes
+
+real	7m5.663s
+user	0m0.728s
+sys	0m0.639s
+
+[exited with code 0]

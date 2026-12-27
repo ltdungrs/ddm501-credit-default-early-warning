@@ -1,0 +1,16 @@
+$ promtool check rules alerts.yml
+Checking alerts.yml
+  SUCCESS: 6 rules found
+
+$ promtool check config prometheus.yml
+Checking prometheus.yml
+  SUCCESS: 1 rule files found
+ SUCCESS: prometheus.yml is valid prometheus config file syntax
+
+Checking /etc/prometheus/alerts.yml
+  SUCCESS: 6 rules found
+
+$ promtool test rules alerts_test.yml
+Processing test file: alerts_test.yml
+  SUCCESS
+

@@ -1,0 +1,16 @@
+mutation,tests_failed,noticed
+control: nothing changed,0,no
+payment divided by the wrong month's bill,4,yes
+late and not-late codes mixed,3,yes
+repeated customers kept in the split,1,yes
+missing values accepted,1,yes
+cost of a missed defaulter ignored,2,yes
+decision reversed,3,yes
+API key not checked,9,yes
+missing model answers 200,1,yes
+error details in the log,1,yes
+changed model file accepted,1,yes
+protected attribute accepted,3,yes
+gate ignores the gap between sexes,1,yes
+delay constraint removed,1,yes
+drift published for small windows,1,yes
